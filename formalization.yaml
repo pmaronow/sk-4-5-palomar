@@ -1,0 +1,81 @@
+version: v0.4
+
+project:
+  name: Sharp N^(-4/5) Bounds for the Finite-Size Bias of the Sherrington–Kirkpatrick Free Energy
+  authors: [P. M. Aronow, Patrick Lopatto]
+  responsible_maintainers: [P. M. Aronow]
+  license: MIT
+  description: >-
+    In the zero-field Sherrington–Kirkpatrick model, take independent
+    standard Gaussian couplings g_{ij} for i < j. For spins σᵢ in {−1, 1},
+    let H_N(σ) = (1/√N) ∑_{i<j} g_{ij} σᵢ σⱼ. Let Z_N be the sum of
+    exp(β H_N(σ)) over all 2^N configurations. Write p_N = E[log Z_N]/N
+    and P = lim p_N as N tends to infinity.
+    For every fixed β > 1 there are positive constants c and C depending
+    only on β such that c N^(-4/5) ≤ P − p_N ≤ C N^(-4/5) for every
+    integer N ≥ 2. Thus the upper and lower bounds give the same rate
+    of convergence throughout the low-temperature phase.
+
+classification:
+  arxiv: [math.PR, cond-mat.dis-nn]
+  msc2020: [82B44, 60G15]
+
+sources:
+  - title: Sharp N^(-4/5) Bounds for the Finite-Size Bias of the Sherrington–Kirkpatrick Free Energy
+    authors: [P. M. Aronow, Patrick Lopatto]
+    type: research draft
+    location: Theorem 1.1, Sharp order of the mean bias
+    relationship: formalizes
+    note: >-
+      This is the authors' Lean proof of the theorem in their private draft.
+      The December 20, 2026 revision follows the formal argument.
+      Novelty has not been independently assessed.
+  - title: An N^(-7/10) Bound for the Finite-Size Bias of the Sherrington–Kirkpatrick Free Energy
+    authors: [P. M. Aronow, Patrick Lopatto]
+    id: https://hexagonmath.org/2610.00177v1
+    location: Theorem 1.1
+    relationship: background
+
+related_formalizations:
+  - id: https://github.com/pmaronow/sk-mean-bias-palomar/tree/7601a9d5ade08066632bc68b9a615e163f2dd02c
+    relationship: builds-on
+    note: >-
+      The earlier N^(-7/10) upper bound uses the same model. We reuse its
+      MIT-licensed definitions and import its pressure convergence theorem
+      and estimates through skMeanBias.
+  - id: git:837136ae1d190ad44e262bda844db98ca085ee75
+    relationship: builds-on
+    note: SKUpper and SKPortable adapt the authors' earlier upper bound with logarithmic losses.
+  - id: git:65196cd99758a1a9472e6b521aec864e0bf7c95a
+    relationship: builds-on
+    note: The strategy library reduces the sharp bounds to estimates proved here in SX.
+
+status:
+  scope: >-
+    SKSharp.exactOrder uses limUnder for P. The dependency theorem
+    SKMeanBias.thermodynamic_limit proves convergence for β > 0.
+    The bounds imply c ≤ C by taking N = 2. They leave open whether
+    N^(4/5) (P − p_N) converges. Only the Challenge has a placeholder.
+  axioms: [propext, Classical.choice, Quot.sound]
+  sorry_count: 0
+  main_results:
+    - declaration: SKSharp.exactOrder
+      file: SKSharpSolution.lean
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Fable coordinated the formalization. GPT Astra planned,
+        integrated and checked the proof. Claude Haiku, Claude Opus,
+        GPT Luna and GPT Sol wrote and revised Lean proofs. Agents also
+        developed the mathematical argument and wrote the draft.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Agents checked the statement and normalization against the draft.
+    No independent human or peer review is claimed.
+
+acknowledgements: Patrick Lopatto received partial support from NSF grant DMS-2450004.

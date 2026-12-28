@@ -1,0 +1,14 @@
+module
+public import SKUpper.Assemblies.III.PhysicalSourceEndpointFromNativeV3
+public import SKUpper.MarkedAdapters.VerifiedTrialClocksV4
+public import SKUpper.Native.PhysicalSourceNativeTailV3
+public import SKUpper.Native.PhysicalSourceNativeAction
+
+public section
+namespace SKUpper
+
+theorem physicalSourceEndpointClosedV3 : PhysicalSourceEndpointStatement :=
+  physicalSourceEndpointV3_of_nativeRestart Marked.trialVarianceTransportV4
+    physicalSourceNativeTailV3 physicalSourceNativeActionV3
+
+end SKUpper

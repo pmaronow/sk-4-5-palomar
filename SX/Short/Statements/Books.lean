@@ -1,0 +1,278 @@
+module
+public import SX.Short.Statements.MovingExterior
+public import SX.Short.Statements.OrderedTotal
+public import SX.Short.Statements.MovingPrices
+public import SX.Short.Statements.GrowthTransfer
+public import SX.Short.Statements.GrowthPartition
+public import SX.Short.Statements.Mixed
+public import SX.Short.Statements.TiesLaw
+public import SX.Short.Statements.TiesExterior
+public import SX.Short.Statements.Mask
+public import SX.Short.Statements.Readout
+public import SX.Short.Statements.Strip
+public import SX.Short.Statements.Weights
+public import SX.Short.Statements.Primitive
+
+@[expose] public section
+
+open MeasureTheory Set Filter SKUpper
+open scoped Classical
+namespace SKSharp
+noncomputable section
+open UpperFlank BudgetScale
+
+structure ShortOrderedLeaves : Prop where
+  o01 : ShortOrderedGeometryStatement
+  o02 : ShortOrderedTailThermalStatement
+  o03 : ShortOrderedTailScoreStatement
+  o04 : ShortOrderedTailBandsStatement
+  o05 : ShortOrderedReplicaStatement
+  o06 : ShortOrderedPullStatement
+  o07 : ShortOrderedForecastStatement
+  o08 : ShortOrderedFixedMixStatement
+  o09 : ShortOrderedEarlyMixStatement
+  o10 : ShortOrderedLateMixStatement
+  o11 : ShortOrderedSlotSumStatement
+  o12 : ShortOrderedOrdersStatement
+  o13 : ShortOrderedParityStatement
+  o14 : ShortOrderedDiagonalStatement
+  o15 : ShortOrderedCurrentPayStatement
+  o16 : ShortOrderedChartsStatement
+  o17 : ShortOrderedScalarStatement
+  o18 : ShortOrderedPhysicalStatement
+  o19 : ShortOrderedSweepStatement
+  o20 : ShortOrderedOmitStatement
+  o21 : ShortOrderedFourStatement
+  o22 : ShortOrderedSlopeRowsStatement
+  o23 : ShortOrderedOneArmStatement
+  o24 : ShortOrderedUniformSlopeStatement
+  o25 : ShortOrderedFractionsStatement
+  o26 : ShortOrderedSlopePayStatement
+  o27 : ShortOrderedSplitStatement
+  o28 : ShortOrderedZeroRowsStatement
+  o29 : ShortOrderedPlacedRowsStatement
+  o30 : ShortOrderedFiberRowsStatement
+  o31 : ShortOrderedZeroIdentityStatement
+  o32 : ShortOrderedTwigsStatement
+  o33 : ShortOrderedSingleStatement
+  o34 : ShortOrderedBoxStatement
+  o35 : ShortOrderedOneSlotStatement
+  o36 : ShortOrderedBothStatement
+  o37 : ShortOrderedEitherStatement
+  o38 : ShortOrderedSeparateStatement
+  o39 : ShortOrderedSharedStatement
+  o40 : ShortOrderedOldCoeffStatement
+  o41 : ShortOrderedOldStatement
+  o42 : ShortOrderedZeroSumStatement
+  o43 : ShortOrderedZeroPayStatement
+  o44 : ShortOrderedInnovationStatement
+  o45 : ShortOrderedLocalPowersStatement
+  o46 : ShortOrderedValidStatement
+  o47 : ShortOrderedPruningStatement
+  o48 : ShortOrderedSectionCostStatement
+  o49 : ShortOrderedCrossCostStatement
+  o50 : ShortOrderedYoungStatement
+  o51 : ShortOrderedRiseBoundStatement
+  o52 : ShortOrderedEnergyBoundStatement
+  o53 : ShortOrderedStieltjesStatement
+  o54 : ShortOrderedFixedCostStatement
+  o55 : ShortOrderedFreshSumStatement
+  o56 : ShortOrderedHighTraceStatement
+  o57 : ShortOrderedFreshTraceStatement
+  o58 : ShortOrderedTaylorSumStatement
+  o59 : ShortOrderedHighPayStatement
+  o60 : ShortOrderedSitesStatement
+  o61 : ShortOrderedScaledStatement
+  o62 : ShortOrderedRestoreStatement
+  o63 : ShortOrderedCorrectionStatement
+  o64 : ShortOrderedCombineStatement
+  o65 : ShortOrderedInflateStatement
+
+structure ShortGrowthLeaves : Prop where
+  g01 : GrowthScalesStatement
+  g02 : GrowthRanksStatement
+  g03 : GrowthOrdersStatement
+  g04 : GrowthMomentsStatement
+  g05 : GrowthRankRatesStatement
+  g06 : GrowthErrorRatesStatement
+  g07 : GrowthTotalRatesStatement
+  g08 : GrowthUnaryStatement
+  g09 : GrowthPairStatement
+  g10 : GrowthWordStatement
+  g11 : GrowthExpansionStatement
+  g12 : GrowthChartStatement
+  g13 : GrowthInvariantStatement
+  g14 : GrowthMarginalsStatement
+  g15 : GrowthSlotMomentsStatement
+  g16 : GrowthProductsStatement
+  g17 : GrowthCoefficientsStatement
+  g18 : GrowthRawCutStatement
+  g19 : GrowthScreenStatement
+  g20 : GrowthSiteMassStatement
+  g21 : GrowthSiteNearStatement
+  g22 : GrowthTruncationStatement
+  g23 : GrowthFrameStatement
+  g24 : GrowthConstantFifthStatement
+  g25 : GrowthEighthNearStatement
+  g26 : GrowthFifthNearStatement
+  g27 : GrowthCutTraceStatement
+  g28 : GrowthSlicesStatement
+  g29 : GrowthMixedRankStatement
+  g30 : GrowthMixedBudgetStatement
+  g31 : GrowthSuffixStatement
+  g32 : GrowthFirstUnaryStatement
+  g33 : GrowthFirstMixedStatement
+  g34 : GrowthLaterStatement
+  g35 : GrowthSlotLossStatement
+  g36 : GrowthTelescopingStatement
+  g37 : GrowthReplacementRateStatement
+  g38 : GrowthPruneChargeStatement
+  g39 : GrowthStrictSlopeStatement
+  g40 : GrowthTerminalTraceStatement
+
+structure ShortMovingLeaves : Prop where
+  d01 : MovingThermalPinStatement
+  d02 : MovingPlantedPinStatement
+  d03 : MovingPinTransferStatement
+  d04 : MovingColumnStatement
+  d05 : MovingScalarStatement
+  d06 : MovingSplitStatement
+  d07 : MovingKernelRegularityStatement
+  d08 : MovingKernelPriceStatement
+  d09 : MovingTwigPriceStatement
+  d10 : MovingStrictPriceStatement
+  d11 : MovingWeakTraceStatement
+  d12 : MovingPlacement.MovingSingleStatement
+  d13 : MovingPlacement.MovingSupportStatement
+  d14 : MovingPlacement.MovingCoverStatement
+  d15 : MovingPlacement.MovingAnchorStatement
+  d16 : MovingPlacement.MovingTransferStatement
+  d17 : MovingPlacement.MovingFixedStatement
+  d18 : MovingPlacement.MovingDeleteStatement
+  d19 : MovingPlacement.MovingCancelStatement
+  d20 : MovingPlacement.MovingPayoffStatement
+  d21 : MovingPlacement.MovingBalanceStatement
+  d22 : MovingPlacement.MovingSlicesStatement
+  d23 : MovingPlacement.MovingExteriorStatement
+  d24 : MovingGeometryStatement
+  d25 : MovingRawStatement
+  d26 : MovingBoundedStatement
+  d27 : MovingOccupationStatement
+  d28 : MovingRegularStatement
+  d29 : MovingSmoothIntegratedStatement
+  d30 : MovingReplacementStatement
+  d31 : MovingTriangleStatement
+  d32 : MovingInitialStatement
+  d33 : MovingLaterStatement
+  d34 : MovingFractionStatement
+  d35 : MovingIntervalStatement
+
+structure ShortTraceLeaves : Prop where
+  t01 : ShortTieDomainStatement
+  t02 : ShortTieNamesStatement
+  t03 : ShortTiePoolStatement
+  t04 : ShortTieAttachStatement
+  t05 : ShortTieRenameStatement
+  t06 : ShortTieLimitStatement
+  t07 : ShortTieOffStatement
+  t08 : ShortTieClosureStatement
+  t09 : ShortTieWindowStatement
+  t10 : ShortTieSeedsStatement
+  t11 : ShortTieNestStatement
+  t12 : ShortTiePrimitiveStatement
+  t13 : ShortTieAverageStatement
+  t14 : ShortTieMomentsStatement
+  t15 : ShortTieRetainedStatement
+  t16 : ShortTieBalanceStatement
+  t17 : ShortTieSecondBoundStatement
+  t18 : ShortTieBorelStatement
+  t19 : ShortTieIntegrateStatement
+  t20 : ShortTiePaymentStatement
+  t21 : ShortTieScalarBorelStatement
+  t22 : ShortTieFrozenStatement
+  t23 : ShortTiePhysicalStatement
+
+structure ShortRowLeaves : Prop where
+  a01 : ShortMeanListStatement
+  a02 : ShortSurvivorStatement
+  a03 : ShortPairListsStatement
+  a04 : ShortSeedChangeStatement
+  a05 : ShortInitialStatement
+  a06 : ShortPairUseStatement
+  a07 : ShortPrimitiveUseStatement
+  b01 : ShortStripListStatement
+  b02 : ShortStripScaleStatement
+  e01 : ShortReplacementLimitStatement
+  e02 : ShortReplacementIdentityStatement
+  e03 : ShortReplacementWeakStatement
+  e04 : ShortResidualBorelStatement
+  e05 : ShortOldArmStatement
+  e06 : ShortNewArmStatement
+  e07 : ShortBeforeArmStatement
+  e08 : ShortAfterArmStatement
+  e09 : ShortShockStatement
+  e10 : ShortFutureStatement
+  e11 : ShortPastStatement
+  e12 : ShortPathStatement
+  e13 : ShortWeightedCurrentStatement
+  e14 : ShortMixedTransferStatement
+  e15 : ShortMeanTransferStatement
+  e16 : ShortShiftPoolStatement
+  e17 : ShortMeanPoolStatement
+  l01 : ShortLocalStatement
+  l02 : ShortLiftStatement
+  l03 : ShortSiteStatement
+  l04 : ShortSecondLimitStatement
+  l05 : ShortLowMomentsStatement
+  l06 : ShortMultiplierStatement
+  l07 : ShortLeftPayStatement
+  l08 : ShortSecondPayStatement
+  l09 : ShortRestPayStatement
+  r01 : ShortMarksStatement
+  r02 : ShortStageStatement
+  r03 : ShortHistoryLawStatement
+  r04 : ShortChildStatement
+  r05 : ShortBoundaryStatement
+  r06 : ShortStepStatement
+  r07 : ShortAdmissibleStatement
+  r08 : ShortStationaryStatement
+  r09 : ShortTerminalStatement
+  r10 : ShortSingleSeedStatement
+  r11 : ShortDifferenceSeedStatement
+
+structure ShortMaskLeaves : Prop where
+  m01 : ShortMaskRowsStatement
+  m02 : ShortMaskGeometryStatement
+  m03 : ShortMaskRankStatement
+  m04 : ShortMaskTailStatement
+  m05 : ShortMaskCapStatement
+  m06 : ShortMaskPartitionStatement
+  m07 : ShortMaskHeightStatement
+  m08 : ShortMaskCutStatement
+  m09 : ShortMaskClipStatement
+  m10 : ShortMaskScalesStatement
+  m11 : ShortMaskBudgetStatement
+  m12 : ShortMaskSeriesStatement
+  m13 : ShortMaskDisjointStatement
+  m14 : ShortMaskParityStatement
+  m15 : ShortMaskOmissionStatement
+  m16 : ShortMaskPackageStatement
+
+structure ShortCoreLeaves : Prop where
+  rows : ShortRowLeaves
+  ties : ShortTraceLeaves
+  ordered : ShortOrderedLeaves
+  growth : ShortGrowthLeaves
+  moving : ShortMovingLeaves
+  twig : ShortTwigInputs
+  primitive : ShortPrimitiveInputs
+  panels : ShortPanelInputs
+  higher : ShortHigherInputs
+  weights : ShortWeightInputs
+
+def ShortSummableTransferStatement : Prop :=
+  NormalizeStatement → ExpandStatement → MoveStatement → JointErrorsStatement →
+  ShortGeometryStatement → ShortSummableStatement
+
+end
+end SKSharp

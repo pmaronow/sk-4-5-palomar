@@ -1,0 +1,7 @@
+{
+  "challenge_module": "SKSharpChallenge",
+  "solution_module": "SKSharpSolution",
+  "theorem_names": ["SKSharp.exactOrder"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
